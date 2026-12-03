@@ -96,8 +96,20 @@ The prepared production target is `weather.dev-dominick.com` with an optional lo
 origin at `127.0.0.1:3110`. The static build requires no database, worker process,
 environment secret or application Node.js runtime after the export is completed.
 
-The checked-in Nginx file is a template only. It must not be installed or activated
-until port 3110, DNS, Cloudflare routing and TLS are verified by the operator.
+### Deployment reconciliation (2026-12-03)
+
+- Deployed revision: `db9764d90e0d682e11a30972bb21b23488de5076`
+- Static artifact SHA-256: `26c86ae69583cbbc3efe6e8f5b9ea6ae37cd7d748eaf9c3edfce55602f687ea6`
+- Nginx package: `1.24.0-2ubuntu7.21`
+- Origin endpoint: `http://127.0.0.1:3110`
+- Active web root: `/srv/weather/current`
+- Active release directory: `/srv/weather/releases/db9764d90e0d682e11a30972bb21b23488de5076`
+- Nginx site file: `/etc/nginx/sites-available/weather.conf`
+- Service state: enabled and active
+- Origin health: HTTP 200 with security response headers
+- Host boundary checks: no listeners on ports 80 or 443, portfolio PID unchanged, cloudflared PID unchanged, existing Docker container identities unchanged, no unrelated service restarts, no package upgrades/removals during deployment
+
+Public DNS routing, Cloudflare public exposure, provider eligibility confirmation, and final browser acceptance remain pending.
 
 ### Operator release sequence
 
@@ -117,10 +129,10 @@ revision-specific release directory and update the active symlink atomically:
 
 ```bash
 # Replace <approved-sha> only with the SHA verified in GitHub and locally.
-sudo install -d -m 0755 /home/dominick/apps/weather/releases/<approved-sha>
-sudo rsync -a --delete out/ /home/dominick/apps/weather/releases/<approved-sha>/
-sudo ln -sfn /home/dominick/apps/weather/releases/<approved-sha> /home/dominick/apps/weather/current.next
-sudo mv -Tf /home/dominick/apps/weather/current.next /home/dominick/apps/weather/current
+sudo install -d -m 0755 /srv/weather/releases/<approved-sha>
+sudo rsync -a --delete out/ /srv/weather/releases/<approved-sha>/
+sudo ln -sfn /srv/weather/releases/<approved-sha> /srv/weather/current.next
+sudo mv -Tf /srv/weather/current.next /srv/weather/current
 ```
 
 The final `mv` requires the existing symlink layout and must be reviewed by the
@@ -131,8 +143,8 @@ operator. Do not run it as a substitute for a host-specific release procedure.
 Retain the previous release directory and switch the `current` symlink back to it:
 
 ```bash
-sudo ln -sfn /home/dominick/apps/weather/releases/<previous-approved-sha> /home/dominick/apps/weather/current.next
-sudo mv -Tf /home/dominick/apps/weather/current.next /home/dominick/apps/weather/current
+sudo ln -sfn /srv/weather/releases/<previous-approved-sha> /srv/weather/current.next
+sudo mv -Tf /srv/weather/current.next /srv/weather/current
 ```
 
 No database rollback is required.
@@ -155,6 +167,7 @@ desktop layout and browser console behavior in Chromium.
 - Geolocation requires explicit browser permission and can be unavailable in private or locked-down browsing contexts.
 - The app is currently optimized for English labels and units only.
 - This project currently assumes portfolio/demo traffic. Open-Meteo free non-commercial usage limits and CC-BY 4.0 attribution terms should be re-validated before public commercial use.
+- CI trigger implication: [quality-gate.yml](./.github/workflows/quality-gate.yml) runs on both `push` and `pull_request`, so release-branch pushes and the associated PR both execute checks; no deploy workflow is defined in this repository.
 
 ## Security / audit status
 
