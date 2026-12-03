@@ -6,16 +6,16 @@ type ButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const styles: Record<NonNullable<ButtonProps["variant"]>, string> = {
-  primary: "bg-weather-accent text-weather-accent-foreground hover:brightness-105",
-  secondary: "bg-weather-surface text-weather-foreground border border-weather-border hover:bg-weather-surface-elevated",
-  ghost: "text-weather-foreground hover:bg-weather-surface-elevated",
+  primary: "bg-weather-accent text-weather-accent-foreground hover:bg-sky-200",
+  secondary: "border border-weather-border bg-weather-surface-elevated text-weather-foreground hover:bg-slate-700/40",
+  ghost: "text-weather-muted hover:bg-weather-surface-elevated hover:text-weather-foreground",
 };
 
 export function Button({ className, variant = "primary", ...props }: ButtonProps) {
   return (
     <button
       className={cn(
-        "inline-flex h-10 items-center justify-center rounded-weather-md px-4 text-sm font-semibold transition disabled:cursor-not-allowed disabled:opacity-60",
+        "inline-flex h-10 items-center justify-center rounded-weather-md px-4 text-sm font-medium transition focus-visible:outline-none disabled:cursor-not-allowed disabled:opacity-60",
         styles[variant],
         className,
       )}

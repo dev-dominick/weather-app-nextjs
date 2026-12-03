@@ -89,7 +89,7 @@ describe("LocationSearch", () => {
 
     await user.type(input, " ");
     await waitFor(() => expect(screen.getByRole("listbox")).toBeInTheDocument());
-    fireEvent.mouseDown(document.body);
+    fireEvent.pointerDown(document.body);
     await waitFor(() => expect(screen.queryByRole("listbox")).not.toBeInTheDocument());
   });
 });

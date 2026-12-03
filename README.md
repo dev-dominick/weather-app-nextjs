@@ -11,6 +11,47 @@ Production-style, Apple Weather–inspired weather dashboard built with Next.js 
 - Saved locations and optional browser geolocation (permission-based).
 - Background data refresh with query caching and graceful error handling.
 - Responsive sidebar + dashboard layout for mobile, tablet, and desktop.
+- Semantic weather design tokens with restrained condition-based atmospheric treatments.
+
+## Application architecture
+
+- **App shell**: [`src/features/weather/components/weather-dashboard.tsx`](./src/features/weather/components/weather-dashboard.tsx) orchestrates search, location selection, unit state, layout composition, and state-specific rendering.
+- **Presentation layer**: focused weather UI components in [`src/features/weather/components/`](./src/features/weather/components/) render current conditions, hourly timeline, precipitation chart, daily ranges, and compact metric cards.
+- **Progressive disclosure**: dashboard components open a shared accessible native `<dialog>` detail system. Desktop uses a centered panel; narrow viewports use the same internally scrollable full-width sheet behavior.
+- **Data + state layer**: `useWeather` and `useCitySearch` hooks coordinate async loading with TanStack Query.
+- **Validation layer**: provider responses and browser-storage payloads are runtime-validated through Zod schemas in [`src/features/weather/schemas/index.ts`](./src/features/weather/schemas/index.ts).
+
+## Weather data pipeline
+
+1. `LocationSearch` resolves user input through Open-Meteo geocoding.
+2. `useWeather` requests forecast + air-quality feeds in parallel for the selected coordinates.
+3. `requestJson` validates API response shape and normalizes request failures.
+4. `mapWeatherReport` transforms provider payloads into typed app models used across all weather widgets.
+
+## Provider integration and resilience
+
+- Open-Meteo forecast and air-quality integrations live in [`src/features/weather/api/open-meteo.ts`](./src/features/weather/api/open-meteo.ts) and [`src/features/weather/api/air-quality.ts`](./src/features/weather/api/air-quality.ts).
+- Requests use cancellation signals from TanStack Query, plus timeout classification and malformed-response handling in [`src/features/weather/api/http.ts`](./src/features/weather/api/http.ts).
+- Query caching (`staleTime`, `gcTime`, interval refresh, retries) is configured in [`src/features/weather/hooks/use-weather.ts`](./src/features/weather/hooks/use-weather.ts).
+- City search is debounced in [`src/features/weather/hooks/use-city-search.ts`](./src/features/weather/hooks/use-city-search.ts) to reduce redundant provider requests while typing.
+- Location search suggestions render in a fixed-position portal popover to avoid clipping and stacking-context issues across responsive layouts.
+
+## Interactive detail system
+
+- Every major weather summary card opens a shared detail panel with consistent structure and keyboard/touch interaction.
+- Detail charts support pointer hover/click, keyboard arrow navigation, and explicit previous/next controls rather than slider scrubbing.
+- Daily details include a selectable day list with in-panel low/high range visualization.
+
+## Accessibility
+
+- Keyboard-accessible location combobox with Arrow/Escape/Enter behavior.
+- Visible focus states and reduced-motion handling in global styles.
+- Color palette targets high contrast for dark-mode-first weather presentation.
+
+## Testing
+
+- Unit and component tests: Vitest + React Testing Library in [`src/features/weather/**/*.test.ts*`](./src/features/weather/).
+- Browser tests: Playwright scenarios in [`tests/e2e/weather-dashboard.spec.ts`](./tests/e2e/weather-dashboard.spec.ts) covering search flow and mobile overflow constraints.
 
 ## Tech stack
 
@@ -107,6 +148,13 @@ curl --fail --show-error https://weather.dev-dominick.com/
 
 Verify live geocoding, forecast, unit switching, saved locations, mobile layout,
 desktop layout and browser console behavior in Chromium.
+
+## Known limitations
+
+- Forecast and air-quality freshness depend on upstream Open-Meteo cadence and network availability.
+- Geolocation requires explicit browser permission and can be unavailable in private or locked-down browsing contexts.
+- The app is currently optimized for English labels and units only.
+- This project currently assumes portfolio/demo traffic. Open-Meteo free non-commercial usage limits and CC-BY 4.0 attribution terms should be re-validated before public commercial use.
 
 ## Security / audit status
 

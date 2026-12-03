@@ -7,25 +7,25 @@ type WeatherBackgroundProps = {
 };
 
 const conditionClasses: Record<WeatherConditionKey, string> = {
-  clear: "from-sky-500/40 to-blue-700/30",
-  "partly-cloudy": "from-cyan-400/35 to-blue-800/35",
-  cloudy: "from-slate-400/35 to-slate-900/35",
-  fog: "from-stone-300/35 to-slate-700/35",
-  drizzle: "from-cyan-300/35 to-blue-900/35",
-  rain: "from-blue-400/35 to-indigo-900/35",
-  snow: "from-slate-100/30 to-slate-500/30",
-  storm: "from-violet-500/35 to-indigo-950/45",
-  unknown: "from-sky-500/35 to-slate-900/35",
+  clear: "from-sky-300/20 to-cyan-500/15",
+  "partly-cloudy": "from-sky-300/15 to-slate-500/15",
+  cloudy: "from-slate-400/18 to-slate-700/14",
+  fog: "from-slate-300/20 to-slate-500/18",
+  drizzle: "from-sky-400/18 to-blue-500/18",
+  rain: "from-blue-500/18 to-indigo-600/18",
+  snow: "from-slate-100/18 to-sky-200/16",
+  storm: "from-violet-500/18 to-indigo-800/20",
+  unknown: "from-sky-400/16 to-slate-700/16",
 };
 
 export function WeatherBackground({ condition, isDay }: WeatherBackgroundProps) {
   return (
     <div aria-hidden className="pointer-events-none absolute inset-0 overflow-hidden">
-      <div className={cn("absolute -top-32 right-[-8rem] h-72 w-72 rounded-full blur-3xl", conditionClasses[condition])} />
+      <div className={cn("absolute -top-24 right-[-6rem] h-64 w-64 rounded-full blur-3xl", conditionClasses[condition])} />
       <div
         className={cn(
-          "absolute bottom-[-8rem] left-[-8rem] h-72 w-72 rounded-full blur-3xl",
-          isDay ? "bg-cyan-200/20" : "bg-indigo-800/35",
+          "absolute bottom-[-7rem] left-[-7rem] h-64 w-64 rounded-full blur-3xl",
+          isDay ? "bg-sky-200/12" : "bg-indigo-700/18",
         )}
       />
     </div>
