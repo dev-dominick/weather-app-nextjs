@@ -22,9 +22,9 @@ body {
     system-ui,
     sans-serif;
   background:
-    radial-gradient(circle at 18% 6%, rgb(105 177 255 / 42%), transparent 50%),
-    radial-gradient(circle at 82% 94%, rgb(74 149 255 / 28%), transparent 54%),
-    linear-gradient(165deg, var(--color-weather-canvas), var(--color-weather-canvas-night));
+    radial-gradient(circle at 12% -8%, rgb(125 211 252 / 18%), transparent 42%),
+    radial-gradient(circle at 88% 110%, rgb(124 58 237 / 10%), transparent 46%),
+    linear-gradient(175deg, var(--color-weather-canvas), var(--color-weather-canvas-night));
   color: var(--color-weather-foreground);
 }
 
@@ -33,7 +33,7 @@ a {
 }
 
 :focus-visible {
-  outline: 3px solid rgb(185 229 255 / 82%);
+  outline: 3px solid rgb(125 211 252 / 78%);
   outline-offset: 2px;
 }
 
@@ -44,5 +44,20 @@ a {
     animation-duration: 0s !important;
     transition-duration: 0s !important;
     scroll-behavior: auto !important;
+  }
+
+  @media (max-width: 767px) {
+    dialog.weather-detail-dialog {
+      width: 100%;
+      max-width: none;
+      height: 92dvh;
+      max-height: 92dvh;
+      margin: auto 0 0;
+      border-radius: 1.25rem 1.25rem 0 0;
+    }
+
+    dialog.weather-detail-dialog > div {
+      max-height: 92dvh;
+    }
   }
 }

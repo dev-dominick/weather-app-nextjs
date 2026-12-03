@@ -26,10 +26,20 @@ export function MobileControls({
   return (
     <Card className="space-y-3">
       <div className="flex items-center gap-2">
-        <Button variant={unit === "fahrenheit" ? "primary" : "secondary"} className="min-h-11 flex-1" onClick={() => onUnitChange("fahrenheit")} type="button">
+        <Button
+          variant={unit === "fahrenheit" ? "primary" : "secondary"}
+          className="min-h-11 flex-1"
+          onClick={() => onUnitChange("fahrenheit")}
+          type="button"
+        >
           °F
         </Button>
-        <Button variant={unit === "celsius" ? "primary" : "secondary"} className="min-h-11 flex-1" onClick={() => onUnitChange("celsius")} type="button">
+        <Button
+          variant={unit === "celsius" ? "primary" : "secondary"}
+          className="min-h-11 flex-1"
+          onClick={() => onUnitChange("celsius")}
+          type="button"
+        >
           °C
         </Button>
         <Button variant="secondary" className="min-h-11 gap-2 px-3" onClick={onUseMyLocation} type="button" aria-label="Use my location">
@@ -37,21 +47,19 @@ export function MobileControls({
         </Button>
       </div>
       {locations.length > 0 && (
-        <div className="overflow-x-auto pb-1">
-          <div className="flex min-w-0 gap-2">
-            {locations.map((city) => (
-              <Button
-                key={city.id}
-                variant={activeLocationId === city.id ? "primary" : "secondary"}
-                className="min-h-11 shrink-0 justify-start px-3"
-                onClick={() => onSelect(city)}
-                type="button"
-                title={formatLocationLabel(city)}
-              >
-                {city.name}
-              </Button>
-            ))}
-          </div>
+        <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">
+          {locations.slice(0, 6).map((city) => (
+            <Button
+              key={city.id}
+              variant={activeLocationId === city.id ? "primary" : "secondary"}
+              className="min-h-11 justify-start truncate px-3 text-xs"
+              onClick={() => onSelect(city)}
+              type="button"
+              title={formatLocationLabel(city)}
+            >
+              {city.name}
+            </Button>
+          ))}
         </div>
       )}
     </Card>

@@ -8,7 +8,7 @@ export async function fetchAirQuality(location: WeatherLocation, signal?: AbortS
     latitude: String(location.latitude),
     longitude: String(location.longitude),
     timezone: "auto",
-    hourly: "us_aqi,pm2_5,pm10,ozone",
+    hourly: "us_aqi,pm2_5,pm10,ozone,nitrogen_dioxide,sulphur_dioxide,carbon_monoxide",
     forecast_days: "1",
   }).toString();
 

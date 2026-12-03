@@ -5,6 +5,6 @@ type SkeletonProps = {
 };
 
 export function Skeleton({ className }: SkeletonProps) {
-  return <div className={cn("animate-pulse rounded-weather-md bg-white/10", className)} />;
+  return <div className={cn("animate-pulse rounded-weather-md bg-slate-400/15", className)} />;
 }
 

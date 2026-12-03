@@ -36,6 +36,9 @@ export const ForecastResponseSchema = z.object({
     is_day: z.number(),
     wind_speed_10m: z.number(),
     wind_direction_10m: z.number(),
+    visibility: z.number().nullable().optional(),
+    surface_pressure: z.number().nullable().optional(),
+    pressure_msl: z.number().nullable().optional(),
   }),
   hourly: z.object({
     time: z.array(z.string()),
@@ -43,6 +46,20 @@ export const ForecastResponseSchema = z.object({
     weather_code: z.array(z.number()),
     precipitation_probability: z.array(z.number().nullable()).optional(),
     is_day: z.array(z.number()),
+    apparent_temperature: z.array(z.number().nullable()).optional(),
+    relative_humidity_2m: z.array(z.number().nullable()).optional(),
+    dew_point_2m: z.array(z.number().nullable()).optional(),
+    precipitation: z.array(z.number().nullable()).optional(),
+    rain: z.array(z.number().nullable()).optional(),
+    snow_depth: z.array(z.number().nullable()).optional(),
+    snowfall: z.array(z.number().nullable()).optional(),
+    wind_speed_10m: z.array(z.number().nullable()).optional(),
+    wind_direction_10m: z.array(z.number().nullable()).optional(),
+    wind_gusts_10m: z.array(z.number().nullable()).optional(),
+    visibility: z.array(z.number().nullable()).optional(),
+    surface_pressure: z.array(z.number().nullable()).optional(),
+    pressure_msl: z.array(z.number().nullable()).optional(),
+    uv_index: z.array(z.number().nullable()).optional(),
   }),
   daily: z.object({
     time: z.array(z.string()),
@@ -54,15 +71,22 @@ export const ForecastResponseSchema = z.object({
     sunrise: z.array(z.string()),
     sunset: z.array(z.string()),
     daylight_duration: z.array(z.number()),
+    wind_speed_10m_max: z.array(z.number().nullable()).optional(),
+    wind_gusts_10m_max: z.array(z.number().nullable()).optional(),
+    uv_index_clear_sky_max: z.array(z.number().nullable()).optional(),
   }),
 });
 
 export const AirQualityResponseSchema = z.object({
   hourly: z.object({
+    time: z.array(z.string()).optional(),
     us_aqi: z.array(z.number().nullable()).optional(),
     pm2_5: z.array(z.number().nullable()).optional(),
     pm10: z.array(z.number().nullable()).optional(),
     ozone: z.array(z.number().nullable()).optional(),
+    nitrogen_dioxide: z.array(z.number().nullable()).optional(),
+    sulphur_dioxide: z.array(z.number().nullable()).optional(),
+    carbon_monoxide: z.array(z.number().nullable()).optional(),
   }),
 });
 

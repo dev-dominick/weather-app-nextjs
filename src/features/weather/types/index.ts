@@ -37,6 +37,9 @@ export type CurrentWeather = {
   windDirection: number;
   uvIndex: number;
   updatedAt: string;
+  visibility?: number;
+  surfacePressure?: number;
+  seaLevelPressure?: number;
 };
 
 export type HourlyForecast = {
@@ -48,6 +51,18 @@ export type HourlyForecast = {
   conditionKey: WeatherConditionKey;
   precipitationProbability: number;
   isDay: boolean;
+  apparentTemperature?: number;
+  humidity?: number;
+  dewPoint?: number;
+  precipitationAmount?: number;
+  rainAmount?: number;
+  snowAmount?: number;
+  windSpeed?: number;
+  windDirection?: number;
+  windGust?: number;
+  visibility?: number;
+  pressure?: number;
+  uvIndex?: number;
 };
 
 export type DailyForecast = {
@@ -62,6 +77,9 @@ export type DailyForecast = {
   sunrise: string;
   sunset: string;
   daylightDurationSeconds: number;
+  windSpeedMax?: number;
+  windGustMax?: number;
+  uvIndexClearSkyMax?: number;
 };
 
 export type WeatherDetail = {
@@ -75,7 +93,25 @@ export type AirQuality = {
   pm25?: number;
   pm10?: number;
   ozone?: number;
+  no2?: number;
+  so2?: number;
+  co?: number;
+  hourlyAqi?: Array<{ timestamp: string; value: number }>;
 };
+
+export type WeatherDetailId =
+  | "temperature"
+  | "hourly"
+  | "daily"
+  | "precipitation"
+  | "wind"
+  | "humidity"
+  | "uv"
+  | "air-quality"
+  | "sunrise"
+  | "visibility"
+  | "pressure"
+  | "feels-like";
 
 export type WeatherReport = {
   location: WeatherLocation;

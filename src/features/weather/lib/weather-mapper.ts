@@ -8,6 +8,10 @@ function pickArrayValue(values: Array<number | null> | undefined, index: number)
   return value === null || value === undefined ? undefined : value;
 }
 
+function roundOptional(value: number | null | undefined): number | undefined {
+  return value === null || value === undefined ? undefined : Math.round(value);
+}
+
 export function mapWeatherReport(
   location: WeatherLocation,
   forecast: ForecastResponse,
@@ -32,6 +36,18 @@ export function mapWeatherReport(
       conditionKey: weather.key,
       precipitationProbability: Math.round(forecast.hourly.precipitation_probability?.[index] ?? 0),
       isDay: forecast.hourly.is_day[index] === 1,
+      apparentTemperature: roundOptional(forecast.hourly.apparent_temperature?.[index]),
+      humidity: roundOptional(forecast.hourly.relative_humidity_2m?.[index]),
+      dewPoint: roundOptional(forecast.hourly.dew_point_2m?.[index]),
+      precipitationAmount: pickArrayValue(forecast.hourly.precipitation, index),
+      rainAmount: pickArrayValue(forecast.hourly.rain, index),
+      snowAmount: pickArrayValue(forecast.hourly.snowfall, index),
+      windSpeed: pickArrayValue(forecast.hourly.wind_speed_10m, index),
+      windDirection: roundOptional(forecast.hourly.wind_direction_10m?.[index]),
+      windGust: pickArrayValue(forecast.hourly.wind_gusts_10m, index),
+      visibility: pickArrayValue(forecast.hourly.visibility, index),
+      pressure: pickArrayValue(forecast.hourly.surface_pressure, index),
+      uvIndex: pickArrayValue(forecast.hourly.uv_index, index),
     };
   });
 
@@ -49,6 +65,9 @@ export function mapWeatherReport(
       sunrise: forecast.daily.sunrise[index] ?? "",
       sunset: forecast.daily.sunset[index] ?? "",
       daylightDurationSeconds: Math.round(forecast.daily.daylight_duration[index] ?? 0),
+      windSpeedMax: pickArrayValue(forecast.daily.wind_speed_10m_max, index),
+      windGustMax: pickArrayValue(forecast.daily.wind_gusts_10m_max, index),
+      uvIndexClearSkyMax: pickArrayValue(forecast.daily.uv_index_clear_sky_max, index),
     };
   });
 
@@ -91,6 +110,13 @@ export function mapWeatherReport(
       pm25: pickArrayValue(options.airQuality.hourly.pm2_5, 0),
       pm10: pickArrayValue(options.airQuality.hourly.pm10, 0),
       ozone: pickArrayValue(options.airQuality.hourly.ozone, 0),
+      no2: pickArrayValue(options.airQuality.hourly.nitrogen_dioxide, 0),
+      so2: pickArrayValue(options.airQuality.hourly.sulphur_dioxide, 0),
+      co: pickArrayValue(options.airQuality.hourly.carbon_monoxide, 0),
+      hourlyAqi: options.airQuality.hourly.time?.flatMap((timestamp, index) => {
+        const value = options.airQuality?.hourly.us_aqi?.[index];
+        return value === null || value === undefined ? [] : [{ timestamp, value }];
+      }),
     }
     : undefined;
 
@@ -114,6 +140,9 @@ export function mapWeatherReport(
       windDirection: Math.round(forecast.current.wind_direction_10m),
       uvIndex: Math.round(forecast.daily.uv_index_max?.[0] ?? 0),
       updatedAt: forecast.current.time,
+      visibility: forecast.current.visibility === null ? undefined : forecast.current.visibility,
+      surfacePressure: roundOptional(forecast.current.surface_pressure),
+      seaLevelPressure: roundOptional(forecast.current.pressure_msl),
     },
     hourly,
     daily,

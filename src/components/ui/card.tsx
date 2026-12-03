@@ -7,7 +7,7 @@ export function Card({ className, ...props }: CardProps) {
   return (
     <div
       className={cn(
-        "rounded-weather-xl border border-weather-border bg-weather-surface p-4 shadow-weather-card backdrop-blur-md",
+        "rounded-weather-xl border border-weather-border bg-weather-surface p-4 shadow-weather-card backdrop-blur",
         className,
       )}
       {...props}
