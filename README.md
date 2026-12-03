@@ -44,9 +44,10 @@ npm run test:e2e
 
 ## Deployment notes
 
-- The project uses static export (`output: "export"`), so it can deploy to static hosts (GitHub Pages, Netlify static, Azure Static Web Apps, S3/CloudFront, etc).
-- Weather data is fetched client-side from Open-Meteo and does not require secrets.
-- If deploying under a subpath, configure `basePath` and related asset settings intentionally.
+- The project uses static export (`output: "export"`), so the `out/` directory can be served by a dedicated host or static web server.
+- The application is deployed at the root of its independent hostname or port. It must not inherit the portfolio's `/weather-demo` mount.
+- Weather data is fetched client-side from Open-Meteo and does not require application secrets.
+- Subpath hosting requires an intentional `basePath` and `assetPrefix` configuration rather than the independent root deployment.
 
 ## Security / audit status
 
