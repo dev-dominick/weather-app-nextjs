@@ -1,114 +1,62 @@
-# Atmos Weather (Next.js 16)
+# Atmos Weather
 
-Production-style, Apple Weather–inspired weather dashboard built with Next.js App Router, React 19, TypeScript, Tailwind v4, TanStack Query, and Open-Meteo APIs.
+A responsive, standalone weather application built with Next.js, React, TypeScript, and the Open-Meteo APIs. It demonstrates frontend application architecture, asynchronous data orchestration, runtime validation, and resilient API integration.
 
-## Highlights
+**Deployment target:** [weather.dev-dominick.com](https://weather.dev-dominick.com) (availability should be verified following the hosting migration).
 
-- Worldwide city search with disambiguated geocoding results.
-- Live current weather, 24-hour forecast, and 10-day forecast.
-- Sunrise/sunset/daylight, UV, humidity, wind, and optional air-quality cards.
-- Celsius/Fahrenheit switching with persisted user settings.
-- Saved locations and optional browser geolocation (permission-based).
-- Background data refresh with query caching and graceful error handling.
-- Responsive sidebar + dashboard layout for mobile, tablet, and desktop.
+## Features
 
-## Tech stack
+- Worldwide city search with geocoding and disambiguation.
+- Current conditions, hourly and multi-day forecasts, and optional air quality.
+- Saved locations and persisted Celsius/Fahrenheit preferences.
+- Permission-based browser geolocation.
+- Cached background refresh, loading states, and graceful handling of API errors.
+- Responsive dashboard for mobile, tablet, and desktop.
 
-- Next.js `16.4.5` (App Router, static export)
-- React `19`
-- TypeScript (strict)
-- Tailwind CSS v4 with semantic design tokens in [`src/styles/tokens.css`](./src/styles/tokens.css)
-- TanStack Query for client data orchestration
-- Zod for API and local-storage validation
-- Vitest + React Testing Library
-- Playwright for browser-level E2E coverage
+## Technical stack
+
+- Next.js App Router and static export
+- React 19, TypeScript, HTML, CSS, and Tailwind CSS
+- TanStack Query for asynchronous data and caching
+- Zod for runtime API and local-storage validation
+- Vitest, React Testing Library, and Playwright
+
+## Engineering decisions
+
+- **Data boundaries:** Runtime validation protects application code from unexpected external API and persisted-storage data.
+- **Asynchronous state:** Query caching and background refresh avoid treating every render as a new network request.
+- **Client-side persistence:** Saved preferences and locations do not need a server-side database.
+- **Deployment:** Static export separates the application from a runtime Node.js service; weather requests are made to Open-Meteo from the browser.
+- **Verification:** Unit and browser tests cover application behavior alongside linting, type checks, and builds.
 
 ## Local development
+
+With Node.js and npm installed:
 
 ```bash
 npm ci
 npm run dev
 ```
 
-Then open: <http://localhost:3000>
+Open [http://localhost:3000](http://localhost:3000).
 
-## Validation
-
-```bash
-npm run lint
-npm run typecheck
-npm run test
-npm run build
-npm run test:e2e
-```
-
-## Deployment notes
-
-- The project uses static export (`output: "export"`), so the `out/` directory can be served by a dedicated host or static web server.
-- The application is deployed at the root of its independent hostname or port. It must not inherit the portfolio's `/weather-demo` mount.
-- Weather data is fetched client-side from Open-Meteo and does not require application secrets.
-- Subpath hosting requires an intentional `basePath` and `assetPrefix` configuration rather than the independent root deployment.
-
-## White-node static release
-
-The prepared production target is `weather.dev-dominick.com` with an optional loopback
-origin at `127.0.0.1:3110`. The static build requires no database, worker process,
-environment secret or application Node.js runtime after the export is completed.
-
-The checked-in Nginx file is a template only. It must not be installed or activated
-until port 3110, DNS, Cloudflare routing and TLS are verified by the operator.
-
-### Operator release sequence
-
-Run only after an approved release SHA is selected:
+## Verification
 
 ```bash
-cd ~/Developer/weather-app-nextjs
-npm ci
 npm run check
 npm run test:e2e
-npm run build
-git rev-parse HEAD
 ```
 
-On the authorized White-node host, copy the verified `out/` directory into a
-revision-specific release directory and update the active symlink atomically:
+The check script runs linting, TypeScript checking, unit tests, and the production build. Browser tests require the Playwright browser dependencies.
 
-```bash
-# Replace <approved-sha> only with the SHA verified in GitHub and locally.
-sudo install -d -m 0755 /home/dominick/apps/weather/releases/<approved-sha>
-sudo rsync -a --delete out/ /home/dominick/apps/weather/releases/<approved-sha>/
-sudo ln -sfn /home/dominick/apps/weather/releases/<approved-sha> /home/dominick/apps/weather/current.next
-sudo mv -Tf /home/dominick/apps/weather/current.next /home/dominick/apps/weather/current
-```
+## Deployment
 
-The final `mv` requires the existing symlink layout and must be reviewed by the
-operator. Do not run it as a substitute for a host-specific release procedure.
+`npm run build` creates the static export in `out/`. Serve it at the root of its own hostname rather than assuming a portfolio subpath. No application database or runtime Node.js service is required to serve the export.
 
-### Rollback
+Historical host-specific release instructions remain in Git history; they describe the previous hosting environment and must not be treated as current configuration.
 
-Retain the previous release directory and switch the `current` symlink back to it:
+## Maintenance
 
-```bash
-sudo ln -sfn /home/dominick/apps/weather/releases/<previous-approved-sha> /home/dominick/apps/weather/current.next
-sudo mv -Tf /home/dominick/apps/weather/current.next /home/dominick/apps/weather/current
-```
+The previous README recorded unresolved dependency-audit findings involving development-tool dependencies. Re-run the dependency audit and review any outstanding findings before approving a release; this documentation update is not a claim that those findings have been resolved.
 
-No database rollback is required.
-
-### Verification
-
-After explicit operator activation:
-
-```bash
-curl --fail --show-error http://127.0.0.1:3110/
-curl --fail --show-error https://weather.dev-dominick.com/
-```
-
-Verify live geocoding, forecast, unit switching, saved locations, mobile layout,
-desktop layout and browser console behavior in Chromium.
-
-## Security / audit status
-
-- Ran `npm audit fix` with non-breaking updates.
-- Remaining vulnerabilities require breaking-major upgrades (currently tied to transitive `vitest` and `eslint` dependency trees).
+Part of [Dominick Albano's independent engineering portfolio](https://dev-dominick.com).
